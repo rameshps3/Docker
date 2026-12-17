@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZipCart · fresh & unique</title>
+  <!-- unique style, zepto-like but distinct -->
+  <style>
+    /* RESET & GLOBAL */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: #f7f5f2;  /* soft off-white */
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+
+    /* MAIN WRAPPER - unique card-like container with floating effect */
+    .app {
+      max-width: 1240px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.08), 0 10px 15px -6px rgba(0, 0, 0, 0.02);
+      padding: 1.8rem 2rem 2rem;
+      transition: all 0.2s;
+      border: 1px solid rgba(230, 225, 215, 0.5);
+    }
+
+    /* HEADER — zepto inspired but minimal + unique badge */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      background: #1f2b2e;
+      color: #f9f6f0;
+      font-weight: 700;
+      font-size: 1.3rem;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px 8px 18px 8px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+      letter-spacing: -0.5px;
+      transform: rotate(-2deg);
+    }
+
+    .logo-text {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #1e2b2e;
+      line-height: 1;
+    }
+
+    .logo-text span {
+      color: #d96e2b;
+      font-weight: 600;
+      background: #fef0e6;
+      padding: 2px 6px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+
+    /* search bar — distinct, rounded, subtle */
+    .search-wrapper {
+      flex: 1 1 300px;
+      min-width: 240px;
+      background: #f2eee9;
+      border-radius: 60px;
+      padding: 0.2rem 0.2rem 0.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      border: 1px solid #e2dbd2;
+      transition: 0.15s;
+    }
+
+    .search-wrapper:focus-within {
+      background: #ffffff;
+      border-color: #d96e2b;
+      box-shadow: 0 0 0 3px rgba(217, 110, 43, 0.08);
+    }
+
+    .search-icon {
+      font-size: 1.2rem;
+      color: #8f887f;
+      margin-right: 8px;
+      line-height: 1;
+    }
+
+    .search-wrapper input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 0.9rem 0;
+      font-size: 1rem;
+      outline: none;
+      color: #2f2e2b;
+      font-weight: 400;
+    }
+
+    .search-wrapper input::placeholder {
+      color: #a79f96;
+      font-weight: 350;
+      letter-spacing: -0.2px;
+    }
+
+    .search-btn {
+      background: #1f2b2e;
+      color: #f9f6f0;
+      border: none;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .search-btn:hover {
+      background: #d96e2b;
+      color: #ffffff;
+    }
+
+    /* NAV / CART / PROFILE — unique combo */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .location-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f2eee9;
+      padding: 0.5rem 1.2rem 0.5rem 0.9rem;
+      border-radius: 60px;
+      border: 1px solid #e2dbd2;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #2b2b28;
+    }
+
+    .location-badge i {
+      font-style: normal;
+      font-size: 1.2rem;
+    }
+
+    .cart-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1f2b2e;
+      border: none;
+      padding: 0.7rem 1.7rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 6px 14px rgba(31, 43, 46, 0.12);
+    }
+
+    .cart-btn:hover {
+      background: #d96e2b;
+      box-shadow: 0 8px 18px rgba(217, 110, 43, 0.2);
+    }
+
+    .cart-count {
+      background: rgba(255,255,255,0.2);
+      padding: 2px 8px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      margin-left: 2px;
+    }
+
+    /* HERO — unique "fresh drop" banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #fcf7f2 0%, #f7efe7 100%);
+      border-radius: 1.8rem;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #ece3d9;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.8);
+    }
+
+    .hero-text h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #1f2b2e;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-text h2 i {
+      font-style: normal;
+      background: #d96e2b;
+      color: white;
+      padding: 2px 12px;
+      border-radius: 40px;
+      font-size: 1.2rem;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .hero-text p {
+      color: #5e5a54;
+      font-size: 1rem;
+      font-weight: 400;
+      max-width: 400px;
+    }
+
+    .hero-emoji {
+      font-size: 4.5rem;
+      line-height: 1;
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,0.05));
+      transform: rotate(3deg);
+      transition: transform 0.2s;
+    }
+
+    .hero-emoji:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    /* CATEGORY CHIPS — unique shape, playful */
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-bottom: 2.5rem;
+      align-items: center;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 1px solid #e2dbd2;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #3c3a36;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: default;
+      transition: 0.1s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+    }
+
+    .chip i {
+      font-style: normal;
+      font-size: 1.1rem;
+    }
+
+    .chip.active {
+      background: #1f2b2e;
+      border-color: #1f2b2e;
+      color: white;
+    }
+
+    .chip.active i {
+      color: #f9d9b8;
+    }
+
+    .chip:hover:not(.active) {
+      background: #f7f2ec;
+      border-color: #d9cec1;
+    }
+
+    /* PRODUCT GRID — zepto style but more breathing room, distinct cards */
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title h3 {
+      font-size: 1.6rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: #1e2b2e;
+    }
+
+    .section-title a {
+      color: #d96e2b;
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 0.95rem;
+      border-bottom: 1px dashed #d96e2b;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* card – unique "paper" look */
+    .product-card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      padding: 1.2rem 1rem 1.2rem;
+      border: 1px solid #eee7df;
+      transition: all 0.2s ease;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: #d9cbbc;
+      box-shadow: 0 18px 30px -10px rgba(100, 70, 40, 0.12);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #fef0e6;
+      color: #d96e2b;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+      text-transform: uppercase;
+      border: 1px solid #f7d9c4;
+    }
+
+    .product-emoji {
+      font-size: 3.2rem;
+      text-align: center;
+      margin: 0.4rem 0 0.8rem;
+      line-height: 1;
+      filter: drop-shadow(0 6px 6px rgba(0,0,0,0.04));
+    }
+
+    .product-name {
+      font-weight: 650;
+      font-size: 1rem;
+      color: #1f2b2e;
+      letter-spacing: -0.2px;
+      margin-bottom: 0.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-unit {
+      font-size: 0.75rem;
+      color: #8f887f;
+      font-weight: 400;
+      margin-bottom: 0.7rem;
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #1f2b2e;
+      letter-spacing: -0.03em;
+    }
+
+    .price small {
+      font-weight: 400;
+      font-size: 0.7rem;
+      color: #8f887f;
+      margin-left: 4px;
+    }
+
+    .add-btn {
+      background: #f2eee9;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      font-size: 1.6rem;
+      font-weight: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1f2b2e;
+      cursor: pointer;
+      transition: 0.1s;
+      line-height: 1;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      border: 1px solid #e2dbd2;
+    }
+
+    .add-btn:hover {
+      background: #d96e2b;
+      color: white;
+      border-color: #d96e2b;
+      transform: scale(1.05);
+    }
+
+    /* tiny footer */
+    .footer-note {
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #ebe4dc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      color: #8f887f;
+      font-size: 0.85rem;
+    }
+
+    .footer-note span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* responsiveness */
+    @media (max-width: 700px) {
+      body {
+        padding: 0.8rem;
+      }
+      .app {
+        padding: 1.2rem 1.2rem 1.5rem;
+      }
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .logo-area {
+        justify-content: space-between;
+      }
+      .search-wrapper {
+        width: 100%;
+      }
+      .nav-actions {
+        justify-content: space-between;
+      }
+      .hero-banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+      .hero-emoji {
+        font-size: 3.5rem;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+      .section-title h3 {
+        font-size: 1.3rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .cart-btn {
+        padding: 0.6rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- HEADER: logo + search + location/cart -->
+    <header class="header">
+      <div class="logo-area">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-text">zip<span>cart</span></div>
+      </div>
+
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search for snacks, fruits, drinks...">
+        <button class="search-btn">Go</button>
+      </div>
+
+      <div class="nav-actions">
+        <div class="location-badge">
+          <i>📍</i> 3rd Ave · 12 min
+        </div>
+        <button class="cart-btn">
+          🛒 Cart <span class="cart-count">2</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO (unique fresh drop) -->
+    <div class="hero-banner">
+      <div class="hero-text">
+        <h2>fresh drop <i>⚡10 min</i></h2>
+        <p>Unique picks, zero boredom. Snacks that actually slap — delivered in a blink.</p>
+      </div>
+      <div class="hero-emoji">
+        🥑🍋
+      </div>
+    </div>
+
+    <!-- CATEGORY CHIPS (playful) -->
+    <div class="categories">
+      <div class="chip active"><i>🍎</i> fruits</div>
+      <div class="chip"><i>🥨</i> snacks</div>
+      <div class="chip"><i>🧃</i> drinks</div>
+      <div class="chip"><i>🧴</i> home</div>
+      <div class="chip"><i>🍫</i> sweets</div>
+      <div class="chip"><i>🥗</i> ready-to-eat</div>
+    </div>
+
+    <!-- PRODUCT SECTION -->
+    <div class="section-title">
+      <h3>⚡ trending now</h3>
+      <a href="#">view all →</a>
+    </div>
+
+    <!-- product grid (unique card layout) -->
+    <div class="product-grid">
+
+      <!-- card 1 -->
+      <div class="product-card">
+        <div class="product-badge">bestseller</div>
+        <div class="product-emoji">🍓</div>
+        <div class="product-name">Fresh Strawbs</div>
+        <div class="product-unit">200 g · organic</div>
+        <div class="product-price-row">
+          <div class="price">$4.99 <small>USD</small></div>
+          <button class="add-btn" aria-label="add">+</button>
+        </div>
+      </div>
+
+      <!-- card 2 -->
+      <div class="product-card">
+        <div class="product-badge">new</div>
+        <div class="product-emoji">🥑</div>
+        <div class="product-name">Hass Avocado</div>
+        <div class="product-unit">1 pc · ripe</div>
+        <div class="product-price-row">
+          <div class="price">$2.49 <small>USD</small></div>
+          <button class="add-btn" aria-label="add">+</button>
+        </div>
+      </div>
+
+      <!-- card 3 -->
+      <div class="product-card">
+        <div class="product-emoji">🍋</div>
+        <div class="product-name">Meyer Lemon</div>
+        <div class="product-unit">3 pcs · juicy</div>
+        <div class="product-price-row">
+          <div class="price">$2.20 <small>USD</small></div>
+          <button class="add-btn" aria-label="add">+</button>
+        </div>
+      </div>
+
+      <!-- card 4 -->
+      <div class="product-card">
+        <div class="product-badge">-15%</div>
+        <div class="product-emoji">🧋</div>
+        <div class="product-name">Boba Tea Kit</div>
+        <div class="product-unit">4 servings</div>
+        <div class="product-price-row">
+          <div class="price">$6.90 <small>USD</small></div>
+          <button class="add-btn" aria-label="add">+</button>
+        </div>
+      </div>
+
+      <!-- card 5 -->
+      <div class="product-card">
+        <div class="product-emoji">🍱</div>
+        <div class="product-name">Bento Box</div>
+        <div class="product-unit">veggie + rice</div>
+        <div class="product-price-row">
+          <div class="price">$8.45 <small>USD</small></div>
+          <button class="add-btn" aria-label="add">+</button>
+        </div>
+      </div>
+
+      <!-- card 6 -->
+      <div class="product-card">
+        <div class="product-badge">hot</div>
+        <div class="product-emoji">🍫</div>
+        <div class="product-name">Dark Choco</div>
+        <div class="product-unit">80 g · 70%</div>
+        <div class="product-price-row">
+          <div class="price">$3.15 <small>USD</small></div>
+          <button class="add-btn" aria-label="add">+</button>
+        </div>
+      </div>
+
+      <!-- card 7 -->
+      <div class="product-card">
+        <div class="product-emoji">🥨</div>
+        <div class="product-name">Pretzel Twists</div>
+        <div class="product-unit">150 g · salted</div>
+        <div class="product-price-row">
+          <div class="price">$2.99 <small>USD</small></div>
+          <button class="add-btn" aria-label="add">+</button>
+        </div>
+      </div>
+
+      <!-- card 8 -->
+      <div class="product-card">
+        <div class="product-emoji">🧃</div>
+        <div class="product-name">Mango Nectar</div>
+        <div class="product-unit">1 L · chilled</div>
+        <div class="product-price-row">
+          <div class="price">$3.80 <small>USD</small></div>
+          <button class="add-btn" aria-label="add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- footer / extra info -->
+    <div class="footer-note">
+      <span>⚡ zipcart · unique & fresh</span>
+      <span>🚚 free delivery over $15</span>
+      <span>⏱️ 10–15 min average</span>
+    </div>
+  </div>
+</body>
+</html>
